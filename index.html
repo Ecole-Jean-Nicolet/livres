@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Les métiers</title>
+<script src="destinations.js"></script>
+<script>
+  // Le code QR du policier ouvre « …/?policier » : on lit le mot après le « ? ».
+  var livre = location.search.slice(1).split(/[&=]/)[0].toLowerCase();
+  var adresse = Object.prototype.hasOwnProperty.call(DESTINATIONS, livre) ? DESTINATIONS[livre] : "";
+  // replace : le bouton « retour » ne ramène pas sur cette page.
+  if (adresse) location.replace(adresse);
+</script>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #fff; color: #222;
+         font: 28px/1.4 system-ui, sans-serif; text-align: center; }
+</style>
+</head>
+<body>
+<p id="message" hidden>Bientôt disponible</p>
+<script>if (!adresse) document.getElementById("message").hidden = false;</script>
+</body>
+</html>
